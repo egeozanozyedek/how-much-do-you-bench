@@ -9,6 +9,7 @@ agents:
     skills:
       - ./skills/python-data-io
       - ./skills/live-data-changes
+      - ./skills/k8s-live-changes
       - ./skills/sql
 
     # 3. Tools: MCP servers.
