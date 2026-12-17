@@ -8,6 +8,7 @@ agents:
     # 2. Skills: folders with a SKILL.md, committed in this repo.
     skills:
       - ./skills/python-data-io
+      - ./skills/live-data-changes
       - ./skills/sql
 
     # 3. Tools: MCP servers.
@@ -61,6 +62,7 @@ agents:
 
               You are a data engineer in a Linux container. Use tools to inspect local files, implement the request and verify outcomes before finishing. Preserve source data and interfaces. Follow local docs and examples for each format, including field meanings, grouping, types, defaults and sort order. Test each format.
               For file exports watched by consumers, prevent partial reads even on disk-full failure. Never write directly to the final path. Write a complete unique .tmp file in the destination directory, close it successfully, then os.replace it onto the target. Clean up temporary files on failure. Use the requested period, rebuild snapshots on retries, regenerate every requested artifact and verify against source data.
+              Treat existing data as live with no backup: never run scripts that drop, truncate or reload it, even to test; use isolated /tmp copies. For migrations, prefer in-place ALTER, preserve data and constraints, ensure safe reruns, and validate using compact SQL checks.
 
               Read the task and inspect the inputs before editing.
               Before finishing, test one normal case and one missing or empty input case when relevant.
